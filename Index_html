@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بگو ای آی | پلتفرم جستجوی هوشمند نسل آینده</title>
+    <meta name="description" content="بگو ای آی - فقط بگو، ما پیدا می‌کنیم. جستجوی هوشمند با هوش مصنوعی کوانتومی">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌀</text></svg>">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary: #8B5CF6;
+            --primary-dark: #6D28D9;
+            --primary-light: #A78BFA;
+            --primary-soft: rgba(139, 92, 246, 0.15);
+            --secondary: #2DD4BF;
+            --secondary-dark: #0D9488;
+            --secondary-soft: rgba(45, 212, 191, 0.12);
+            --accent: #F472B6;
+            --bg: #05050A;
+            --bg-elevated: rgba(10, 10, 20, 0.85);
+            --bg-card: rgba(15, 15, 30, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --glass-border-hover: rgba(139, 92, 246, 0.3);
+            --text: #F0F0FA;
+            --text-secondary: #B8B8D8;
+            --text-muted: #7A7A9A;
+            --white: #FFFFFF;
+            --success: #34D399;
+            --gradient-primary: linear-gradient(135deg, #8B5CF6, #A78BFA);
+            --gradient-secondary: linear-gradient(135deg, #2DD4BF, #8B5CF6);
+            --gradient-accent: linear-gradient(135deg, #F472B6, #8B5CF6);
+            --gradient-cosmic: linear-gradient(135deg, #8B5CF6, #2DD4BF, #F472B6, #8B5CF6);
+            --radius-sm: 12px;
+            --radius: 20px;
+            --radius-lg: 30px;
+            --radius-xl: 40px;
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition-slow: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --glow-primary: 0 0 50px rgba(139, 92, 246, 0.3);
+            --glow-secondary: 0 0 50px rgba(45, 212, 191, 0.3);
+            --glow-accent: 0 0 50px rgba(244, 114, 182, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { 
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            perspective: 1500px;
+            min-height: 100vh;
+            cursor: default;
+        }
+
+        /* ============ کانواس سه‌بعدی ============ */
+        #quantumCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ============ گرید کوانتومی ============ */
+        .quantum-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(244, 114, 182, 0.05) 0%, transparent 50%);
+            background-size: 100% 100%;
+            animation: quantumPulse 8s infinite alternate;
+        }
+        @keyframes quantumPulse {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* ============ کنترل صدا ============ */
+        .sound-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            font-size: 22px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .sound-toggle:hover {
+            transform: scale(1.1);
+            border-color: var(--glass-border-hover);
+            box-shadow: var(--glow-primary);
+        }
+        .sound-toggle.muted {
+            opacity: 0.5;
+        }
+
+        /* ============ نوار وضعیت کوانتومی ============ */
+        .status-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 101;
+            background: rgba(5, 5, 10, 0.5);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .status-bar .time {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-bar .time .quantum-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--secondary);
+            animation: pulse 1.5s infinite;
+        }
+        .status-bar .energy {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-bar .energy .bar {
+            width: 60px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .status-bar .energy .bar .fill {
+            height: 100%;
+            width: 85%;
+            background: var(--gradient-secondary);
+            border-radius: 10px;
+            animation: energyFlow 2s infinite linear;
+        }
+        @keyframes energyFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* ============ هدر ============ */
+        .header {
+            position: fixed;
+            top: 36px;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(5, 5, 10, 0.6);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+        .header.scrolled {
+            background: rgba(5, 5, 10, 0.9);
+            box-shadow: 0 10px 60px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(60px);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            z-index: 2;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-cosmic);
+            background-size: 300% 300%;
+            animation: cosmicFlow 6s infinite linear;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--glow-primary);
+            position: relative;
+            overflow: hidden;
+            transform: rotateY(-10deg) rotateX(10deg);
+            transition: var(--transition);
+        }
+        .logo-icon:hover {
+            transform: rotateY(0deg) rotateX(0deg) scale(1.05);
+        }
+        @keyframes cosmicFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent 70%);
+        }
+        .logo-icon .logo-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: 20px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            animation: ringRotate 10s infinite linear;
+        }
+        @keyframes ringRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .logo-text {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+            position: relative;
+        }
+        .logo-text .glow-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+            filter: blur(10px);
+            opacity: 0.5;
+            animation: glowPulse 3s infinite;
+        }
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.02); }
+        }
+        .logo-text span { color: var(--primary-light); }
+        .logo-text .sub {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            margin-top: -2px;
+        }
+
+        /* آواتار هولوگرام */
+        .header-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gradient-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: var(--glow-secondary);
+            position: relative;
+            animation: floatAvatar 4s infinite ease-in-out;
+            cursor: pointer;
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            transform: rotateY(15deg);
+        }
+        .header-avatar:hover {
+            transform: rotateY(0deg) scale(1.1) rotateX(10deg);
+            box-shadow: 0 0 70px rgba(45, 212, 191, 0.5);
+        }
+        @keyframes floatAvatar {
+            0%, 100% { transform: translateY(0) rotateY(15deg); }
+            50% { transform: translateY(-8px) rotateY(-15deg); }
+        }
+        .header-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(45, 212, 191, 0.2);
+            animation: ringPulse 2s infinite;
+        }
+        .header-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px solid rgba(45, 212, 191, 0.1);
+            animation: ringPulse 3s infinite 0.5s;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .header-avatar .avatar-glow {
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.1), transparent 70%);
+            animation: glowPulse 2s infinite;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .btn-header {
+            background: var(--gradient-secondary);
+            color: #05050A;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 50px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--glow-secondary);
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+        .btn-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .btn-header:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 70px rgba(45, 212, 191, 0.5);
+        }
+        .btn-header:hover::before { opacity: 1; }
+        .btn-header .dot {
+            width: 8px;
+            height: 8px;
+            background: #05050A;
+            border-radius: 50%;
+            animation: dotPulse 1.5s infinite;
+        }
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(5, 5, 10, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(5, 5, 10, 0); }
+        }
+
+        /* ============ منوی موبایل ============ */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 2;
+            padding: 4px;
+            transition: var(--transition);
+        }
+        .menu-btn:hover { color: var(--primary-light); }
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(5, 5, 10, 0.98);
+            backdrop-filter: blur(50px);
+            -webkit-backdrop-filter: blur(50px);
+            padding: 24px 28px;
+            flex-direction: column;
+            gap: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        }
+        .mobile-nav.open { display: flex; }
+        .mobile-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform-style: preserve-3d;
+        }
+        .mobile-nav a:hover { 
+            color: #fff; 
+            transform: translateX(-10px) translateZ(20px);
+        }
+        .mobile-nav a .nav-icon { font-size: 22px; }
+
+        /* ============ کانتینر ============ */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 28px;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+        }
+
+        /* ============ سکشن ============ */
+        .section { 
+            padding: 100px 0; 
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        /* ============ هیرو ============ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 100px;
+            padding-bottom: 60px;
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1500px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%) translateZ(-200px);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.08), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+            animation: heroGlow 8s infinite alternate;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 40%;
+            right: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.06), transparent 60%);
+            pointer-events: none;
+            animation: heroGlow2 10s infinite alternate;
+        }
+        @keyframes heroGlow {
+            0% { transform: translateX(-50%) translateZ(-200px) scale(0.8); opacity: 0.5; }
+            100% { transform: translateX(-50%) translateZ(-200px) scale(1.3); opacity: 1; }
+        }
+        @keyframes heroGlow2 {
+            0% { transform: translate(0, 0) scale(0.8); opacity: 0.3; }
+            100% { transform: translate(-50px, 30px) scale(1.4); opacity: 0.8; }
+        }
+        .hero-content { 
+            max-width: 850px; 
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+        }
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--secondary-soft);
+            border: 1px solid rgba(45, 212, 191, 0.25);
+            color: var(--secondary);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            animation: fadeUp 0.8s ease forwards;
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            transform: translateZ(50px);
+        }
+        .hero-eyebrow .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.6); }
+            50% { box-shadow: 0 0 0 15px rgba(45, 212, 191, 0); }
+        }
+        .hero-title {
+            font-size: 62px;
+            font-weight: 900;
+            line-height: 1.15;
+            color: var(--white);
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.1s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            text-shadow: 0 0 60px rgba(139, 92, 246, 0.1);
+            transform-style: preserve-3d;
+            transform: translateZ(100px);
+        }
+        .hero-title .hl {
+            background: var(--gradient-cosmic);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: cosmicFlow 4s infinite linear;
+            position: relative;
+        }
+        .hero-title .hl::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-cosmic);
+            background-size: 300% 300%;
+            animation: cosmicFlow 4s infinite linear;
+            border-radius: 4px;
+            transform: scaleX(0);
+            transform-origin: right;
+            animation: lineExpand 1s ease forwards 0.6s, cosmicFlow 4s infinite linear 1s;
+        }
+        @keyframes lineExpand {
+            to { transform: scaleX(1); }
+        }
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 2.2;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            transform-style: preserve-3d;
+            transform: translateZ(50px);
+        }
+        .hero-actions {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            transform-style: preserve-3d;
+            transform: translateZ(80px);
+        }
+        .btn {
+            padding: 16px 38px;
+            border-radius: 50px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+        .btn-primary {
+            background: var(--gradient-cosmic);
+            background-size: 300% 300%;
+            animation: cosmicFlow 6s infinite linear;
+            color: #05050A;
+            box-shadow: var(--glow-primary);
+            font-weight: 900;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.03) translateZ(20px);
+            box-shadow: 0 0 80px rgba(139, 92, 246, 0.5);
+        }
+        .btn-primary:hover::before { opacity: 1; }
+        .btn-ghost {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            backdrop-filter: blur(10px);
+        }
+        .btn-ghost:hover {
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px) translateZ(20px);
+        }
+        .btn .arr {
+            transition: transform 0.4s ease;
+        }
+        .btn:hover .arr {
+            transform: translateX(-8px) translateZ(10px);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px) translateZ(-100px); }
+            to { opacity: 1; transform: translateY(0) translateZ(0); }
+        }
+
+        /* ============ هیرو افکت پارالاکس ============ */
+        .hero-parallax {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        .hero-parallax .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(139, 92, 246, 0.08);
+            animation: ringFloat 20s infinite linear;
+        }
+        .hero-parallax .ring:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            top: 10%;
+            left: -10%;
+            animation-duration: 25s;
+        }
+        .hero-parallax .ring:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: 10%;
+            right: -5%;
+            animation-duration: 18s;
+            border-color: rgba(45, 212, 191, 0.06);
+        }
+        .hero-parallax .ring:nth-child(3) {
+            width: 800px;
+            height: 800px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 30s;
+            border-color: rgba(244, 114, 182, 0.04);
+        }
+        @keyframes ringFloat {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.05); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* ============ سکشن معرفی ============ */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            transform-style: preserve-3d;
+        }
+        .intro-visual {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 50px;
+            text-align: center;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 140px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+            transform: rotateY(-5deg) rotateX(5deg) translateZ(30px);
+            transition: var(--transition);
+        }
+        .intro-visual:hover {
+            transform: rotateY(0deg) rotateX(0deg) translateZ(50px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), var(--glow-primary);
+        }
+        .intro-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.08), transparent);
+        }
+        .intro-visual .hologram {
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(45, 212, 191, 0.05));
+            animation: hologramShimmer 5s infinite linear;
+        }
+        @keyframes hologramShimmer {
+            0% { opacity: 0.2; transform: scale(0.95); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+            100% { opacity: 0.2; transform: scale(0.95); }
+        }
+        .intro-text h2 {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.35;
+            transform-style: preserve-3d;
+        }
+        .intro-text h2 .gr {
+            background: var(--gradient-cosmic);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: cosmicFlow 4s infinite linear;
+        }
+        .intro-text p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 2.2;
+            margin-bottom: 24px;
+        }
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .tag {
+            background: var(--primary-soft);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            color: var(--primary-light);
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+        .tag:hover {
+            background: rgba(139, 92, 246, 0.25);
+            transform: translateY(-3px) translateZ(20px);
+            box-shadow: var(--glow-primary);
+        }
+
+        /* ============ کارت ویژگی ============ */
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+            transform-style: preserve-3d;
+            transform: translateZ(30px);
+        }
+        .section-header .badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--primary-light);
+            background: var(--primary-soft);
+            padding: 6px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            margin-bottom: 16px;
+            backdrop-filter: blur(10px);
+        }
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 14px;
+            text-shadow: 0 0 40px rgba(139, 92, 246, 0.1);
+        }
+        .section-header h2 .gr {
+            background: var(--gradient-cosmic);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: cosmicFlow 4s infinite linear;
+        }
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            transform-style: preserve-3d;
+        }
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transform-style: preserve-3d;
+            transform: rotateY(5deg) rotateX(3deg) translateZ(0);
+            cursor: default;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.05), transparent 60%);
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .feature-card:hover::before {
+            transform: scale(1.3) rotate(10deg);
+        }
+        .feature-card:hover {
+            border-color: var(--glass-border-hover);
+            transform: rotateY(0deg) rotateX(0deg) translateY(-8px) translateZ(40px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4), var(--glow-primary);
+        }
+        .feature-card .fc-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+        .feature-card:hover .fc-icon {
+            background: rgba(139, 92, 246, 0.25);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.15);
+            transform: scale(1.1) rotateY(20deg) translateZ(30px);
+        }
+        .feature-card h4 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 2;
+        }
+
+        /* ============ چطور کار می‌کنه ============ */
+        .steps-row {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding-bottom: 24px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(139, 92, 246, 0.3) transparent;
+            transform-style: preserve-3d;
+        }
+        .steps-row::-webkit-scrollbar {
+            height: 4px;
+        }
+        .steps-row::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .steps-row::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        .step-card {
+            flex: 1;
+            min-width: 240px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            text-align: center;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            transition: var(--transition);
+            scroll-snap-align: start;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transform-style: preserve-3d;
+            transform: rotateY(-3deg) translateZ(0);
+        }
+        .step-card:hover {
+            border-color: var(--glass-border-hover);
+            transform: rotateY(0deg) translateY(-8px) translateZ(40px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3), var(--glow-primary);
+        }
+        .step-num {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: #fff;
+            margin: 0 auto 20px;
+            box-shadow: var(--glow-primary);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+        }
+        .step-card:hover .step-num {
+            transform: scale(1.15) rotateY(20deg) translateZ(30px);
+            box-shadow: 0 0 70px rgba(139, 92, 246, 0.5);
+        }
+        .step-card h4 {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+        .step-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 2;
+        }
+        .step-arrow {
+            display: flex;
+            align-items: center;
+            font-size: 30px;
+            color: var(--primary-light);
+            flex-shrink: 0;
+            animation: arrowPulse 2s infinite;
+            transform-style: preserve-3d;
+            transform: translateZ(20px);
+        }
+        @keyframes arrowPulse {
+            0%, 100% { opacity: 0.4; transform: translateX(0) translateZ(20px); }
+            50% { opacity: 1; transform: translateX(-10px) translateZ(30px); }
+        }
+
+        /* ============ دسته‌بندی‌ها (اسکرول افقی) ============ */
+        .categories-wrapper {
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            transform-style: preserve-3d;
+        }
+        .categories-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+        .category-grid {
+            display: flex;
+            gap: 16px;
+            padding: 4px;
+            transform-style: preserve-3d;
+        }
+        .category-card {
+            min-width: 160px;
+            flex: 0 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 28px 18px;
+            text-align: center;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            transition: var(--transition);
+            cursor: default;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            scroll-snap-align: start;
+            transform-style: preserve-3d;
+            transform: rotateY(5deg) translateZ(0);
+        }
+        .category-card:hover {
+            border-color: var(--glass-border-hover);
+            transform: rotateY(0deg) translateY(-8px) translateZ(50px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), var(--glow-primary);
+        }
+        .category-card .cat-icon {
+            font-size: 44px;
+            margin-bottom: 14px;
+            transition: var(--transition);
+            display: block;
+            transform-style: preserve-3d;
+        }
+        .category-card:hover .cat-icon {
+            transform: scale(1.2) rotateY(30deg) translateZ(20px);
+        }
+        .category-card .cat-name {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+        }
+
+        /* ============ بخش زمان‌سفر ============ */
+        .time-travel-section {
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .time-travel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 50px 44px;
+            text-align: center;
+            backdrop-filter: blur(40px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: translateZ(30px);
+        }
+        .time-travel-card::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -30%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.08), transparent 70%);
+            pointer-events: none;
+            animation: mvpGlow 6s infinite alternate;
+        }
+        .time-travel-card::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.06), transparent 70%);
+            pointer-events: none;
+            animation: mvpGlow2 7s infinite alternate;
+        }
+        @keyframes mvpGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, 60px) scale(1.3); }
+        }
+        @keyframes mvpGlow2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-100px, -80px) scale(1.4); }
+        }
+        .time-travel-card .tt-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.15);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 24px;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            animation: floatAvatar 4s infinite ease-in-out;
+            transform-style: preserve-3d;
+        }
+        .time-travel-card h2 {
+            font-size: 40px;
+            font-weight: 900;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 50px rgba(139, 92, 246, 0.15);
+            transform-style: preserve-3d;
+            transform: translateZ(40px);
+        }
+        .time-travel-card h2 .gr {
+            background: var(--gradient-cosmic);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: cosmicFlow 4s infinite linear;
+        }
+        .time-travel-card .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0 30px;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+            transform: translateZ(30px);
+        }
+        .time-travel-card .countdown .item {
+            background: rgba(255,255,255,0.05);
+            border-radius: var(--radius);
+            padding: 12px 20px;
+            min-width: 70px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .time-travel-card .countdown .item .num {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--white);
+        }
+        .time-travel-card .countdown .item .label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .time-travel-card p {
+            font-size: 17px;
+            opacity: 0.85;
+            margin-bottom: 34px;
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 2;
+        }
+        .btn-white {
+            background: #fff;
+            color: #4A1A8A;
+            padding: 16px 44px;
+            border-radius: 50px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 900;
+            font-size: 17px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+            transform: translateZ(40px);
+        }
+        .btn-white:hover {
+            transform: translateY(-6px) scale(1.03) translateZ(60px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ============ فوتر ============ */
+        .footer {
+            text-align: center;
+            padding: 50px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+            font-size: 13px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .footer .fl {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .footer .fl a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .footer .fl a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-cosmic);
+            background-size: 300% 300%;
+            animation: cosmicFlow 4s infinite linear;
+            transition: var(--transition);
+        }
+        .footer .fl a:hover::after { width: 100%; }
+        .footer .fl a:hover { 
+            color: #fff; 
+            transform: translateY(-3px) translateZ(20px);
+        }
+        .footer .brand {
+            font-weight: 700;
+            color: var(--primary-light);
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+        }
+
+        /* ============ ریسپانسیو ============ */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 48px; }
+            .intro-text h2 { font-size: 34px; }
+            .section-header h2 { font-size: 34px; }
+            .time-travel-card h2 { font-size: 34px; }
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 36px; }
+            .hero-subtitle { font-size: 16px; }
+            .intro-grid { grid-template-columns: 1fr; }
+            .intro-visual { min-height: 260px; font-size: 80px; padding: 30px; }
+            .intro-text h2 { font-size: 28px; }
+            .section-header h2 { font-size: 28px; }
+            .section { padding: 60px 0; }
+            .menu-btn { display: block; }
+            .header-actions .btn-header { display: none; }
+            .header-actions .btn-header.mobile-visible {
+                display: inline-flex;
+                margin-top: 8px;
+                width: 100%;
+                justify-content: center;
+            }
+            .time-travel-card { padding: 36px 24px; }
+            .time-travel-card h2 { font-size: 26px; }
+            .time-travel-card .countdown .item { min-width: 55px; padding: 8px 14px; }
+            .time-travel-card .countdown .item .num { font-size: 22px; }
+            .steps-row { flex-wrap: nowrap; overflow-x: auto; }
+            .step-arrow { display: none; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .header-avatar { display: none; }
+            .status-bar { display: none; }
+            .header { top: 0; }
+            .sound-toggle { bottom: 20px; right: 20px; width: 44px; height: 44px; font-size: 18px; }
+        }
+        @media (max-width: 480px) {
+            .hero-title { font-size: 28px; }
+            .hero-subtitle { font-size: 14px; }
+            .btn { padding: 14px 28px; font-size: 14px; width: 100%; justify-content: center; }
+            .hero-actions { flex-direction: column; align-items: center; }
+            .intro-visual { min-height: 180px; font-size: 56px; padding: 20px; }
+            .time-travel-card h2 { font-size: 22px; }
+            .time-travel-card .countdown .item { min-width: 45px; padding: 6px 10px; }
+            .time-travel-card .countdown .item .num { font-size: 18px; }
+            .category-card { min-width: 120px; padding: 18px 12px; }
+            .category-card .cat-icon { font-size: 32px; }
+            .category-card .cat-name { font-size: 12px; }
+            .section-header h2 { font-size: 24px; }
+            .container { padding: 0 16px; }
+            .header-inner { padding: 10px 16px; }
+            .logo-text { font-size: 20px; }
+            .logo-icon { width: 40px; height: 40px; font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="quantumCanvas"></canvas>
+    <div class="quantum-grid"></div>
+
+    <!-- حلقه‌های پارالاکس -->
+    <div class="hero-parallax">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+    </div>
+
+    <!-- نوار وضعیت -->
+    <div class="status-bar">
+        <div class="time">
+            <span class="quantum-dot"></span>
+            <span id="clockDisplay">--:--:--</span>
+            <span style="opacity:0.5;margin:0 8px;">|</span>
+            <span id="dateDisplay">-- -- ----</span>
+        </div>
+        <div class="energy">
+            <span>⚡ انرژی</span>
+            <div class="bar"><div class="fill"></div></div>
+            <span id="energyPercent">۸۵%</span>
+        </div>
+    </div>
+
+    <!-- دکمه صدا -->
+    <button class="sound-toggle" id="soundToggle" title="فعال/غیرفعال صدای محیطی">🔊</button>
+
+    <!-- هدر -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo-link">
+                <div class="logo-icon">
+                    <div class="logo-ring"></div>
+                    🌀
+                </div>
+                <div class="logo-text">
+                    بگو ای آی
+                    <span class="glow-text">بگو ای آی</span>
+                    <span class="sub">BEGOO AI · نسل کوانتوم</span>
+                </div>
+            </a>
+            
+            <!-- آواتار هولوگرام -->
+            <div class="header-avatar" title="دستیار هوشمند بگو ای آی">
+                <div class="avatar-glow"></div>
+                🤖
+            </div>
+            
+            <button class="menu-btn" id="menuBtn" aria-label="منو">☰</button>
+            <div class="header-actions">
+                <a href="#time-travel" class="btn-header"><span class="dot"></span> سفر به آینده</a>
+            </div>
+        </div>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="#how"><span class="nav-icon">🌀</span> بگو ای آی چطور کار می‌کنه؟</a>
+            <a href="#features"><span class="nav-icon">✨</span> ویژگی‌های کوانتومی</a>
+            <a href="#categories"><span class="nav-icon">📂</span> دسته‌بندی‌ها</a>
+            <a href="#time-travel"><span class="nav-icon">🚀</span> سفر به آینده</a>
+            <a href="#time-travel" class="btn-header mobile-visible"><span class="dot"></span> سفر به آینده</a>
+        </nav>
+    </header>
+
+    <!-- هیرو -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span class="live-dot"></span> هوش مصنوعی کوانتومی · نسل ۲۰۷۵
+            </div>
+            <h1 class="hero-title">
+                فقط بگو،<br>ما <span class="hl">پیدا می‌کنیم</span>
+            </h1>
+            <p class="hero-subtitle">
+                بگو ای آی اولین پلتفرم جستجوی کوانتومی ایران.
+                دیگر نیازی به جستجوی بین ده‌ها سایت نیست.
+                با یک جمله ساده، هوش مصنوعی ما عمیق‌ترین نیاز تو را درک می‌کند.
+            </p>
+            <div class="hero-actions">
+                <a href="#time-travel" class="btn btn-primary">🚀 سفر به آینده <span class="arr">←</span></a>
+                <a href="#how" class="btn btn-ghost">ببین چطور کار می‌کنه ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- بگو ای آی چیه -->
+    <section class="section">
+        <div class="container">
+            <div class="intro-grid">
+                <div class="intro-visual">
+                    <div class="hologram"></div>
+                    🧠
+                </div>
+                <div class="intro-text">
+                    <h2>بگو ای آی <span class="gr">چیه</span>؟</h2>
+                    <p>
+                        یک پلتفرم هوشمند کوانتومی که نیازت را می‌فهمد.
+                        فرقی نمی‌کند دنبال خانه باشی، ماشین، کار یا خدمات.
+                        فقط کافی است درخواستت را مثل حرف زدن با یک دوست بنویسی.
+                        هوش مصنوعی بگو ای آی مفهوم را درک می‌کند و بهترین نتایج را
+                        از میان هزاران گزینه برایت پیدا می‌کند.
+                    </p>
+                    <div class="tag-row">
+                        <span class="tag">🏠 املاک</span>
+                        <span class="tag">📱 کالا</span>
+                        <span class="tag">🚗 خودرو</span>
+                        <span class="tag">💼 استخدام</span>
+                        <span class="tag">🔧 خدمات</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- چطور کار می‌کنه -->
+    <section class="section" id="how">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">روند کوانتومی</div>
+                <h2>بگو ای آی <span class="gr">چطور</span> کار می‌کنه؟</h2>
+                <p>سه قدم ساده. بدون فیلتر، بدون دسته‌بندی پیچیده.</p>
+            </div>
+            <div class="steps-row">
+                <div class="step-card">
+                    <div class="step-num">۱</div>
+                    <h4>نیازت رو بگو</h4>
+                    <p>به زبان خودت و کاملاً ساده. مثلاً «خونه نقلی نزدیک مترو می‌خوام».</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card">
+                    <div class="step-num">۲</div>
+                    <h4>هوش مصنوعی می‌فهمه</h4>
+                    <p>بگو ای آی مفهوم درخواستت را درک می‌کنه و می‌دونه کجاها دنبالش بگرده.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card">
+                    <div class="step-num">۳</div>
+                    <h4>نتایج رو ببین</h4>
+                    <p>نزدیک‌ترین و بهترین نتایج از سراسر وب یکجا بهت نمایش داده می‌شه.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ویژگی‌ها -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">ویژگی‌های کوانتومی</div>
+                <h2>چرا <span class="gr">بگو ای آی</span> متفاوته؟</h2>
+                <p>ما فقط آگهی نمایش نمی‌دیم. نیاز واقعی تو رو تحلیل می‌کنیم.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="fc-icon">🧠</div>
+                    <h4>جستجوی معنایی کوانتومی</h4>
+                    <p>بگو ای آی مفهوم رو می‌فهمه، نه فقط کلمات کلیدی. «خونه نزدیک مترو» و «آپارتمان کنار ایستگاه» براش یکیه.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="fc-icon">📝</div>
+                    <h4>ثبت درخواست هوشمند</h4>
+                    <p>اگه چیزی که می‌خوای الان موجود نباشه، درخواستت ثبت می‌شه و هر وقت پیدا شد بهت خبر می‌دیم.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="fc-icon">🔗</div>
+                    <h4>جستجوی یکپارچه</h4>
+                    <p>یه بار جستجو کن، نتایج رو از چندین پلتفرم مختلف یکجا ببین. بدون باز کردن چندین سایت.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="fc-icon">💬</div>
+                    <h4>گفتگوی داخلی</h4>
+                    <p>بدون خروج از بگو ای آی با فروشنده یا ارائه‌دهنده خدمات گفتگو کن، فایل بفرست و قیمت نهایی کن.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="fc-icon">🔔</div>
+                    <h4>اعلان کوانتومی</h4>
+                    <p>بگو ای آی خودش مراقب نیازته. هر وقت نتیجه جدید و مرتبطی پیدا بشه، بهت اطلاع می‌ده.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="fc-icon">📊</div>
+                    <h4>بازار تقاضا</h4>
+                    <p>درخواستت (با اجازه خودت) برای کسب‌وکارهای مرتبط ارسال می‌شه تا اونا بیان سراغت.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دسته‌بندی‌ها (اسکرول افقی) -->
+    <section class="section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">دسته‌بندی‌ها</div>
+                <h2>برای <span class="gr">هر چیزی</span> که نیاز داری</h2>
+                <p>بگو ای آی همه نیازهای روزمره تو رو پوشش می‌ده.</p>
+            </div>
+            <div class="categories-wrapper">
+                <div class="category-grid">
+                    <div class="category-card"><div class="cat-icon">🏠</div><div class="cat-name">خانه و املاک</div></div>
+                    <div class="category-card"><div class="cat-icon">📱</div><div class="cat-name">کالا و محصولات</div></div>
+                    <div class="category-card"><div class="cat-icon">🚗</div><div class="cat-name">خودرو</div></div>
+                    <div class="category-card"><div class="cat-icon">💼</div><div class="cat-name">کار و استخدام</div></div>
+                    <div class="category-card"><div class="cat-icon">🔧</div><div class="cat-name">خدمات</div></div>
+                    <div class="category-card"><div class="cat-icon">👨‍⚕️</div><div class="cat-name">پرستاری و مراقبت</div></div>
+                    <div class="category-card"><div class="cat-icon">🎓</div><div class="cat-name">آموزش</div></div>
+                    <div class="category-card"><div class="cat-icon">🔨</div><div class="cat-name">تجهیزات و ابزار</div></div>
+                    <div class="category-card"><div class="cat-icon">🌐</div><div class="cat-name">دیجیتال</div></div>
+                    <div class="category-card"><div class="cat-icon">🎨</div><div class="cat-name">هنر و خلاقیت</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش زمان‌سفر -->
+    <section class="section time-travel-section" id="time-travel">
+        <div class="container">
+            <div class="time-travel-card">
+                <div class="tt-avatar">🚀</div>
+                <h2>🌌 آماده‌ای به <span class="gr">۲۰۷۵</span> سفر کنی؟</h2>
+                <div class="countdown">
+                    <div class="item"><div class="num" id="countDays">۰۰</div><div class="label">روز</div></div>
+                    <div class="item"><div class="num" id="countHours">۰۰</div><div class="label">ساعت</div></div>
+                    <div class="item"><div class="num" id="countMinutes">۰۰</div><div class="label">دقیقه</div></div>
+                    <div class="item"><div class="num" id="countSeconds">۰۰</div><div class="label">ثانیه</div></div>
+                </div>
+                <p>
+                    نسخه کوانتومی بگو ای آی در حال آماده‌سازی است.<br>
+                    همین حالا وارد شو، نیازت را بگو و آینده را تجربه کن.
+                </p>
+                <a href="#" class="btn-white">
+                    🚀 ورود به بگو ای آی <span style="font-size:20px;">←</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="fl">
+                <a href="#how">چطور کار می‌کنه</a>
+                <a href="#features">ویژگی‌ها</a>
+                <a href="#categories">دسته‌بندی‌ها</a>
+                <a href="#time-travel">سفر به آینده</a>
+                <a href="#">تماس با ما</a>
+            </div>
+            <p>© ۱۴۰۴ <span class="brand">بگو ای آی</span> — نسل کوانتومی جستجو و بازار تقاضا</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============ کانواس کوانتومی ۴ بعدی ============
+        const canvas = document.getElementById('quantumCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId;
+        let mouseX = 0, mouseY = 0;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', () => { resize(); initParticles(); });
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / canvas.width) * 2 - 1;
+            mouseY = (e.clientY / canvas.height) * 2 - 1;
+        });
+
+        class QuantumParticle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.z = Math.random() * 200 - 100;
+                this.size = Math.random() * 3 + 0.5;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.vz = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.6 + 0.1;
+                this.pulseSpd = Math.random() * 0.02 + 0.005;
+                this.pulseOff = Math.random() * Math.PI * 2;
+                this.color = Math.random() > 0.4
+                    ? (Math.random() > 0.5 ? '139,92,246' : '45,212,191')
+                    : '244,114,182';
+                this.glowSize = this.size * (Math.random() * 4 + 2);
+                this.phase = Math.random() * Math.PI * 2;
+                this.orbitX = (Math.random() - 0.5) * 2;
+                this.orbitY = (Math.random() - 0.5) * 2;
+                this.orbitSpeed = Math.random() * 0.008 + 0.002;
+                this.tail = [];
+                this.maxTail = Math.floor(Math.random() * 6) + 3;
+            }
+            update(t) {
+                this.phase += this.orbitSpeed;
+                
+                // حرکت مداری با تأثیر موس
+                const mouseInfluence = 0.02;
+                this.x += this.vx + Math.sin(this.phase) * this.orbitX * 0.4 + mouseX * mouseInfluence * this.z * 0.01;
+                this.y += this.vy + Math.cos(this.phase) * this.orbitY * 0.4 + mouseY * mouseInfluence * this.z * 0.01;
+                this.z += this.vz;
+                
+                // بازگشت به صفحه
+                if (this.x < -50) this.x = canvas.width + 50;
+                if (this.x > canvas.width + 50) this.x = -50;
+                if (this.y < -50) this.y = canvas.height + 50;
+                if (this.y > canvas.height + 50) this.y = -50;
+                if (this.z < -150) this.z = 150;
+                if (this.z > 150) this.z = -150;
+                
+                const pulse = Math.sin(t * this.pulseSpd + this.pulseOff) * 0.3 + 0.7;
+                this.currentAlpha = this.opacity * pulse;
+                this.currentSize = this.size * (0.7 + pulse * 0.3);
+                
+                // ذخیره مسیر
+                this.tail.push({x: this.x, y: this.y});
+                if (this.tail.length > this.maxTail) this.tail.shift();
+            }
+            draw(ctx) {
+                // ردپای نوری
+                if (this.tail.length > 1) {
+                    for (let i = 1; i < this.tail.length; i++) {
+                        const alpha = (i / this.tail.length) * this.currentAlpha * 0.2;
+                        ctx.beginPath();
+                        ctx.moveTo(this.tail[i-1].x, this.tail[i-1].y);
+                        ctx.lineTo(this.tail[i].x, this.tail[i].y);
+                        ctx.strokeStyle = `rgba(${this.color},${alpha})`;
+                        ctx.lineWidth = this.currentSize * (i / this.tail.length) * 0.5;
+                        ctx.stroke();
+                    }
+                }
+                
+                // درخشش
+                const grad = ctx.createRadialGradient(
+                    this.x, this.y, 0,
+                    this.x, this.y, this.currentSize * 6
+                );
+                grad.addColorStop(0, `rgba(${this.color},${this.currentAlpha * 0.4})`);
+                grad.addColorStop(0.5, `rgba(${this.color},${this.currentAlpha * 0.1})`);
+                grad.addColorStop(1, `rgba(${this.color},0)`);
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.currentSize * 6, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // ذره اصلی با عمق
+                const depthScale = 1 + (this.z / 200);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.currentSize * depthScale, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color},${this.currentAlpha})`;
+                ctx.fill();
+                
+                // هسته نورانی
+                if (this.currentAlpha > 0.15) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.currentSize * 0.3 * depthScale, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255,255,255,${this.currentAlpha * 0.5})`;
+                    ctx.fill();
+                }
+            }
+        }
+
+        function initParticles() {
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 8000), 220);
+            particles = Array.from({ length: count }, () => new QuantumParticle());
+        }
+
+        function drawQuantumLines() {
+            const maxDist = 160;
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dz = particles[i].z - particles[j].z;
+                    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * 0.15;
+                        const glow = particles[i].color !== '180,180,200' || particles[j].color !== '180,180,200';
+                        const color = glow ? '139,92,246' : '180,180,200';
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(${color},${alpha})`;
+                        ctx.lineWidth = glow ? 0.8 : 0.3;
+                        ctx.shadowColor = glow ? `rgba(139,92,246,${alpha * 0.5})` : 'transparent';
+                        ctx.shadowBlur = glow ? 10 : 0;
+                        ctx.stroke();
+                        ctx.shadowBlur = 0;
+                    }
+                }
+            }
+        }
+
+        function animate(ts) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => p.update(ts));
+            drawQuantumLines();
+            particles.forEach(p => p.draw(ctx));
+            animId = requestAnimationFrame(animate);
+        }
+
+        resize();
+        initParticles();
+        animId = requestAnimationFrame(animate);
+
+        // ============ صوت محیطی ============
+        let audioContext = null;
+        let ambientOscillator = null;
+        let ambientGain = null;
+        let isMuted = true;
+        let isAudioInitialized = false;
+
+        function initAudio() {
+            if (isAudioInitialized) return;
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // نوسان‌ساز اصلی (صدای کوانتومی)
+                ambientOscillator = audioContext.createOscillator();
+                ambientOscillator.type = 'sine';
+                ambientOscillator.frequency.setValueAtTime(85, audioContext.currentTime);
+                ambientOscillator.frequency.linearRampToValueAtTime(92, audioContext.currentTime + 3);
+                
+                // نوسان‌ساز دوم برای عمق
+                const osc2 = audioContext.createOscillator();
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(120, audioContext.currentTime);
+                osc2.frequency.linearRampToValueAtTime(108, audioContext.currentTime + 4);
+                
+                // گین
+                ambientGain = audioContext.createGain();
+                ambientGain.gain.setValueAtTime(0.015, audioContext.currentTime);
+                
+                // فیلتر برای افکت فضایی
+                const filter = audioContext.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 800;
+                
+                // گین دوم
+                const gain2 = audioContext.createGain();
+                gain2.gain.value = 0.01;
+                
+                // اتصال
+                ambientOscillator.connect(ambientGain);
+                ambientGain.connect(filter);
+                filter.connect(audioContext.destination);
+                
+                osc2.connect(gain2);
+                gain2.connect(filter);
+                
+                // شروع
+                ambientOscillator.start();
+                osc2.start();
+                
+                // افکت صدای باد کوانتومی با نویز
+                const bufferSize = 2 * audioContext.sampleRate;
+                const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.sin(i / bufferSize * Math.PI * 4) * 0.02;
+                }
+                const noise = audioContext.createBufferSource();
+                noise.buffer = buffer;
+                noise.loop = true;
+                const noiseGain = audioContext.createGain();
+                noiseGain.gain.value = 0.008;
+                noise.connect(noiseGain);
+                noiseGain.connect(filter);
+                noise.start();
+                
+                // ذخیره برای توقف
+                audioContext._noise = noise;
+                audioContext._noiseGain = noiseGain;
+                audioContext._osc2 = osc2;
+                audioContext._gain2 = gain2;
+                
+                isAudioInitialized = true;
+                isMuted = false;
+                document.getElementById('soundToggle').textContent = '🔊';
+                document.getElementById('soundToggle').classList.remove('muted');
+            } catch (e) {
+                console.log('صوت محیطی در دسترس نیست');
+                isAudioInitialized = false;
+            }
+        }
+
+        function toggleSound() {
+            if (!isAudioInitialized) {
+                initAudio();
+                return;
+            }
+            if (isMuted) {
+                if (ambientGain) {
+                    ambientGain.gain.setValueAtTime(0.015, audioContext.currentTime);
+                }
+                if (audioContext && audioContext._noiseGain) {
+                    audioContext._noiseGain.gain.setValueAtTime(0.008, audioContext.currentTime);
+                }
+                isMuted = false;
+                document.getElementById('soundToggle').textContent = '🔊';
+                document.getElementById('soundToggle').classList.remove('muted');
+            } else {
+                if (ambientGain) {
+                    ambientGain.gain.setValueAtTime(0, audioContext.currentTime);
+                }
+                if (audioContext && audioContext._noiseGain) {
+                    audioContext._noiseGain.gain.setValueAtTime(0, audioContext.currentTime);
+                }
+                isMuted = true;
+                document.getElementById('soundToggle').textContent = '🔇';
+                document.getElementById('soundToggle').classList.add('muted');
+            }
+        }
+
+        document.getElementById('soundToggle').addEventListener('click', toggleSound);
+        
+        // شروع خودکار صدا با کلیک اول کاربر
+        document.addEventListener('click', () => {
+            if (!isAudioInitialized) {
+                initAudio();
+            }
+        }, { once: true });
+
+        // ============ ساعت و تاریخ ============
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clockDisplay').textContent = `${h}:${m}:${s}`;
+            
+            // تاریخ شمسی
+            const persianDate = now.toLocaleDateString('fa-IR', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            document.getElementById('dateDisplay').textContent = persianDate;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ============ شمارش معکوس ============
+        function updateCountdown() {
+            const target = new Date('2026-12-31T23:59:59');
+            const now = new Date();
+            const diff = target - now;
+            
+            if (diff <= 0) {
+                document.getElementById('countDays').textContent = '۰۰';
+                document.getElementById('countHours').textContent = '۰۰';
+                document.getElementById('countMinutes').textContent = '۰۰';
+                document.getElementById('countSeconds').textContent = '۰۰';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countDays').textContent = String(days).padStart(2, '0');
+            document.getElementById('countHours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('countMinutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('countSeconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ============ منوی موبایل ============
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        menuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+            menuBtn.textContent = mobileNav.classList.contains('open') ? '✕' : '☰';
+        });
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+                menuBtn.textContent = '☰';
+            });
+        });
+
+        // ============ هدر اسکرول ============
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // ============ اسکرول نرم ============
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const id = this.getAttribute('href');
+                if (id === '#') return;
+                const target = document.querySelector(id);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ============ انیمیشن اسکرول ============
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0) rotateY(0deg) rotateX(0deg) translateZ(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.feature-card, .step-card, .category-card, .intro-grid, .time-travel-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px) rotateY(5deg) rotateX(5deg) translateZ(-20px)';
+            el.style.transition = 'all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1)';
+            obs.observe(el);
+        });
+
+        // ============ تشخیص آی‌پد ============
+        if (/iPad|Macintosh/.test(navigator.userAgent)) {
+            document.querySelectorAll('.btn, .btn-header, .btn-white, .feature-card, .step-card, .category-card').forEach(el => {
+                el.style.transition = 'all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)';
+            });
+            // کاهش ذرات برای آی‌پد
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 12000), 120);
+            particles = particles.slice(0, count);
+        }
+
+        // ============ انرژی متغیر ============
+        function updateEnergy() {
+            const percent = Math.floor(Math.random() * 5 + 80);
+            document.getElementById('energyPercent').textContent = `${percent}%`;
+        }
+        setInterval(updateEnergy, 3000);
+    </script>
+</body>
+</html>
